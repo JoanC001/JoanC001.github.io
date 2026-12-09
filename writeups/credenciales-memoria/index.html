@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credenciales en memoria volátil | Joan Cuevas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #111c30;
+            padding: 20px 10%;
+            border-bottom: 1px solid #26364d;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            padding: 90px 10%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #a8b5c9;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        section {
+            padding: 55px 10%;
+        }
+
+        section h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(240px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: #111c30;
+            border: 1px solid #26364d;
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #a8b5c9;
+            margin-bottom: 15px;
+        }
+
+        .card a {
+            color: #38bdf8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #26364d;
+            color: #a8b5c9;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+        }
+    
+        article.writeup { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .writeup h1 { font-size: 30px; line-height: 1.3; margin-bottom: 15px; }
+        .writeup h2 { color: #38bdf8; margin: 35px 0 12px; }
+        .writeup p, .writeup ul { margin-bottom: 14px; }
+        .writeup ul { padding-left: 22px; }
+        .writeup a { color: #38bdf8; }
+        .writeup img { max-width: 100%; height: auto; display: block; margin: 12px 0; border: 1px solid #26364d; }
+        .writeup code { overflow-wrap: anywhere; background: #111c30; padding: 2px 5px; }
+            .writeup pre { background:#111c30; border:1px solid #26364d; padding:12px; overflow-x:auto; margin-bottom:14px; }
+        .writeup pre code { padding:0; overflow-wrap:normal; }
+    </style>
+</head>
+<body>
+<header><nav><h2>Joan Cuevas</h2><div><a href="../../">Inicio</a><a href="../../#proyectos">Proyectos</a></div></nav></header>
+<main><article class="writeup">
+<h1>Extracción de credenciales desde memoria volátil con Volatility 3</h1>
+<p>Laboratorio personal: capturar la memoria de un equipo con el navegador abierto y recuperar credenciales de una sesión activa mediante el volcado del proceso del navegador (Brave).</p>
+
+<h2>1. Herramienta de captura: FTK Imager portable</h2>
+<p>Convertí FTK Imager en una aplicación portable con Make-SFX, para poder ejecutarla sin instalarla en el equipo analizado y alterar menos su estado.</p>
+<a href="img/ftk.png"><img src="img/ftk.png" alt="FTK Imager portable en ejecución"></a>
+
+<h2>2. Captura de la memoria</h2>
+<p>Con una sesión iniciada en el portal académico (SIGEI) y el navegador abierto, capturé la memoria volátil. El resultado fue <code>memdump.mem</code> (unos 17,7 MB según la captura).</p>
+<a href="img/memdump.png"><img src="img/memdump.png" alt="Archivo memdump.mem generado"></a>
+
+<h2>3. Análisis con Volatility 3</h2>
+<p>Instalé Volatility 3 (requiere Python) desde el repositorio oficial.</p>
+<a href="img/volatility.png"><img src="img/volatility.png" alt="Repositorio de Volatility 3"></a>
+<p>Listé los procesos con el plugin <code>windows.pslist.PsList</code> y guardé la salida en un archivo de texto. Allí busqué el proceso principal de Brave.</p>
+<a href="img/pslist.png"><img src="img/pslist.png" alt="Salida de windows.pslist en Volatility 3"></a>
+<p>El proceso principal de Brave tiene el <strong>PID 6036</strong>; el resto de procesos <code>brave.exe</code> aparecen como sus hijos (PPID 6036).</p>
+<a href="img/brave.png"><img src="img/brave.png" alt="Procesos brave.exe con PPID 6036"></a>
+
+<h2>4. Volcado del proceso</h2>
+<p>Con el PID identificado, volqué la memoria de ese proceso con <code>windows.memmap.Memmap</code>:</p>
+<pre><code>vol.exe -f memdump.mem -o salida windows.memmap.Memmap --pid 6036 --dump</code></pre>
+<a href="img/memmap.png"><img src="img/memmap.png" alt="Comando windows.memmap con --pid 6036 --dump"></a>
+<p>El resultado es <code>pid.6036.dmp</code>, que monté en una máquina virtual de Kali para analizarlo.</p>
+<a href="img/ls.png"><img src="img/ls.png" alt="Archivo pid.6036.dmp en Kali"></a>
+
+<h2>5. Búsqueda de credenciales</h2>
+<p>Con <code>strings</code> y <code>grep</code> fue suficiente para encontrar las credenciales: en el volcado aparecen el usuario y la contraseña en texto claro dentro de datos JSON del formulario de inicio de sesión. Por privacidad, oculté el correo y la contraseña en la captura.</p>
+<pre><code>strings pid.6036.dmp | grep -i sigei</code></pre>
+<a href="img/strings.png"><img src="img/strings.png" alt="Resultado de strings y grep con datos sensibles ocultos"></a>
+
+<h2>Conclusiones</h2>
+<ul>
+<li>La memoria de un navegador con sesión activa puede contener credenciales en texto claro, aunque la contraseña no se guarde en el navegador.</li>
+<li>Volcar solo el proceso del navegador reduce el volumen a analizar frente a buscar en toda la imagen.</li>
+<li>Mitigaciones: cerrar sesión y el navegador al terminar, usar autenticación multifactor y cifrado de disco, y proteger el acceso a los equipos.</li>
+</ul>
+<p><em>Laboratorio realizado en mi propio equipo y con mi propia cuenta.</em></p>
+</article></main>
+<footer><p>© 2026 Joan Cuevas | Cybersecurity Portfolio</p></footer>
+</body>
+</html>
