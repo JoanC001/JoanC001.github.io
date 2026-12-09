@@ -114,6 +114,10 @@
             color: #38bdf8;
         }
 
+        section p + p { margin-top: 14px; }
+
+        section a { color: #38bdf8; }
+
         footer {
             text-align: center;
             padding: 25px;
@@ -156,9 +160,8 @@
             <h1>Cybersecurity <span>Portfolio</span></h1>
 
             <p>
-                Profesional en formación en ciberseguridad,
-                con interés en Security Operations Center (SOC),
-                Digital Forensics and Incident Response (DFIR)
+                Analista SOC y estudiante de informática forense,
+                enfocado en análisis forense digital (DFIR)
                 y Threat Hunting.
             </p>
 
@@ -174,73 +177,41 @@
             <h2>Sobre mí</h2>
 
             <p>
-                Mi enfoque está orientado a la detección y análisis
-                de amenazas, la investigación de incidentes de
-                seguridad y el análisis forense digital.
+                Analista SOC Tier 1 y estudiante de
+                Tecnólogo en Informática Forense en el Instituto
+                Tecnológico de las Américas (ITLA), República
+                Dominicana. Mi enfoque profesional es el análisis
+                forense digital y el threat hunting.
+            </p>
 
-                Utilizo laboratorios prácticos para desarrollar
-                mis habilidades y documentar investigaciones
-                técnicas.
+            <p>
+                Practico en laboratorios que documento como
+                writeups: análisis de malware, forense de memoria
+                y adquisición de evidencias. También estudio el
+                lado atacante para fortalecer mi trabajo de
+                detección e investigación.
+            </p>
+
+            <p>
+                <strong>Certificaciones:</strong>
+                CC (ISC2), eCDFP (INE Security), CDSA (Hack The Box),
+                Memory Forensics Masterclass for Incident Responders
+                (BlackPerl), Ethical Hacker, Cisco CCNA 1-3 e
+                IT Essentials.
             </p>
         </section>
 
         <section id="proyectos">
-            <h2>Proyectos y laboratorios</h2>
+            <h2>Writeups y laboratorios</h2>
 
             <div class="projects">
 
-                <article class="card">
-                    <h3>Laboratorio SOC con Wazuh</h3>
-
-                    <p>
-                        Implementación de un entorno de monitoreo
-                        para analizar eventos de seguridad,
-                        investigar alertas y detectar actividades
-                        sospechosas.
-                    </p>
-
-                    <a href="https://github.com/joanc001">
-                        Ver repositorios
-                    </a>
-                </article>
-
-                <article class="card">
-                    <h3>Análisis forense digital</h3>
-
-                    <p>
-                        Investigación de evidencias digitales
-                        utilizando herramientas de adquisición,
-                        análisis de memoria y análisis de artefactos
-                        del sistema.
-                    </p>
-
-                    <a href="https://github.com/joanc001">
-                        Ver repositorios
-                    </a>
-                </article>
-
-                <article class="card">
-                    <h3>Threat Hunting</h3>
-
-                    <p>
-                        Creación de consultas de búsqueda,
-                        análisis de eventos de Windows e
-                        investigación de comportamientos
-                        potencialmente maliciosos.
-                    </p>
-
-                    <a href="https://github.com/joanc001">
-                        Ver repositorios
-                    </a>
-                </article>
-
+                
                 <article class="card">
                     <h3>Análisis estático: Remcos RAT</h3>
 
                     <p>
-                        Writeup de análisis estático de un ejecutable
-                        PE de 32 bits: hash, empaquetado, strings e
-                        importaciones de red.
+                        Análisis estático de un ejecutable PE de 32 bits: hash, empaquetado, strings e importaciones de red.
                     </p>
 
                     <a href="writeups/remcos-rat/">
@@ -252,15 +223,26 @@
                     <h3>Credenciales en memoria volátil</h3>
 
                     <p>
-                        Captura de memoria con FTK Imager y análisis
-                        con Volatility 3 para recuperar credenciales
-                        desde el proceso del navegador.
+                        Captura de memoria con FTK Imager y análisis con Volatility 3 para recuperar credenciales desde el proceso del navegador.
                     </p>
 
                     <a href="writeups/credenciales-memoria/">
                         Leer writeup
                     </a>
                 </article>
+
+                <article class="card">
+                    <h3>Forense en máquinas virtuales</h3>
+
+                    <p>
+                        Adquisición con dd y conversión con QEMU de una imagen forense a una máquina virtual booteable en VMware.
+                    </p>
+
+                    <a href="writeups/forense-maquinas-virtuales/">
+                        Leer writeup
+                    </a>
+                </article>
+
 
             </div>
         </section>
@@ -269,14 +251,20 @@
             <h2>Contacto</h2>
 
             <p>
-                Puedes conocer más sobre mis proyectos
-                y laboratorios en mis repositorios.
+                Puedes ver mis proyectos y laboratorios en mis repositorios y mis videos técnicos en YouTube.
             </p>
 
             <p>
                 GitHub:
                 <a href="https://github.com/joanc001">
                     github.com/joanc001
+                </a>
+            </p>
+
+            <p>
+                YouTube:
+                <a href="https://www.youtube.com/@joancuevas5563">
+                    youtube.com/@joancuevas5563
                 </a>
             </p>
         </section>

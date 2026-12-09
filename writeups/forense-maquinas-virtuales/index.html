@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forense en máquinas virtuales | Joan Cuevas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #111c30;
+            padding: 20px 10%;
+            border-bottom: 1px solid #26364d;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            padding: 90px 10%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #a8b5c9;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        section {
+            padding: 55px 10%;
+        }
+
+        section h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(240px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: #111c30;
+            border: 1px solid #26364d;
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #a8b5c9;
+            margin-bottom: 15px;
+        }
+
+        .card a {
+            color: #38bdf8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #26364d;
+            color: #a8b5c9;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+        }
+    
+        article.writeup { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .writeup h1 { font-size: 30px; line-height: 1.3; margin-bottom: 15px; }
+        .writeup h2 { color: #38bdf8; margin: 35px 0 12px; }
+        .writeup p, .writeup ul { margin-bottom: 14px; }
+        .writeup ul { padding-left: 22px; }
+        .writeup a { color: #38bdf8; }
+        .writeup img { max-width: 100%; height: auto; display: block; margin: 12px 0; border: 1px solid #26364d; }
+        .writeup code { overflow-wrap: anywhere; background: #111c30; padding: 2px 5px; }
+            .writeup pre { background:#111c30; border:1px solid #26364d; padding:12px; overflow-x:auto; margin-bottom:14px; }
+        .writeup pre code { padding:0; overflow-wrap:normal; }
+    </style>
+</head>
+<body>
+<header><nav><h2>Joan Cuevas</h2><div><a href="../../">Inicio</a><a href="../../#proyectos">Proyectos</a></div></nav></header>
+<main><article class="writeup">
+<h1>Forensia en máquinas virtuales: convertir una imagen forense en una VM booteable</h1>
+<p>Práctica de adquisición de un sistema encendido y réplica posterior en un hipervisor. Entorno: una máquina virtual Kali Linux sobre VMware Workstation 17.5.</p>
+<a href="img/kali-vmware.png"><img src="img/kali-vmware.png" alt="Kali Linux en VMware"></a>
+
+<h2>1. Identificar el disco a adquirir</h2>
+<p>Primero identifiqué el disco con <code>fdisk -l</code>.</p>
+<a href="img/fdisk.png"><img src="img/fdisk.png" alt="Salida de fdisk -l"></a>
+
+<h2>2. Preparar el almacenamiento externo</h2>
+<p>Conecté una unidad USB para guardar los archivos recolectados, la identifiqué con el mismo comando y la monté:</p>
+<pre><code>mount /dev/sdb1 /mnt</code></pre>
+<a href="img/usb-mount.png"><img src="img/usb-mount.png" alt="Identificación y montaje de la unidad USB"></a>
+
+<h2>3. Copia bit a bit con dd</h2>
+<p>Obtuve una copia exacta del disco y la guardé en el USB:</p>
+<pre><code>dd if=/dev/sda of=/mnt/kali.dd bs=4M conv=noerror,sync</code></pre>
+<a href="img/dd.png"><img src="img/dd.png" alt="Ejecución de dd"></a>
+
+<h2>4. Conversión con QEMU</h2>
+<p>Instalé QEMU, un emulador de máquinas virtuales, y convertí la imagen cruda (raw) a un disco virtual VMDK, formato aceptado por VMware:</p>
+<pre><code>qemu-img convert -f raw -O vmdk /mnt/kali.dd /mnt/kali.vmdk</code></pre>
+<a href="img/qemu-install.png"><img src="img/qemu-install.png" alt="Instalación de QEMU"></a>
+<a href="img/qemu-convert.png"><img src="img/qemu-convert.png" alt="Conversión de raw a vmdk"></a>
+<p>Al terminar, el disco virtual quedó en el USB.</p>
+<a href="img/vmdk-listado.png"><img src="img/vmdk-listado.png" alt="Archivos en la unidad USB"></a>
+<p>SHA-256 del disco virtual (.vmdk):</p>
+<pre><code>cab6b095e9edb9507ad6e42f0426d0744e2791064bee32d090520ee3a6752183</code></pre>
+
+<h2>5. Crear la máquina virtual en VMware</h2>
+<p>Para probar el disco creé una máquina nueva con configuración personalizada.</p>
+<a href="img/vm-tipo.png"><img src="img/vm-tipo.png" alt="Asistente de nueva máquina virtual"></a>
+<p>Elegí la versión del hipervisor para compatibilidad y marqué la opción de instalar el sistema operativo más tarde.</p>
+<a href="img/vm-compatibilidad.png"><img src="img/vm-compatibilidad.png" alt="Compatibilidad de hardware"></a>
+<a href="img/vm-instalacion.png"><img src="img/vm-instalacion.png" alt="Instalación del sistema operativo más tarde"></a>
+<p>Sistema operativo: Linux, basado en Debian. Luego el nombre de la máquina y la ubicación de sus datos.</p>
+<a href="img/vm-so.png"><img src="img/vm-so.png" alt="Selección del sistema operativo"></a>
+<a href="img/vm-nombre.png"><img src="img/vm-nombre.png" alt="Nombre y ubicación de la máquina"></a>
+<p>Hardware: procesadores y memoria RAM. No configuré red; los demás pasos quedaron por defecto.</p>
+<a href="img/vm-procesadores.png"><img src="img/vm-procesadores.png" alt="Configuración de procesadores"></a>
+<a href="img/vm-memoria.png"><img src="img/vm-memoria.png" alt="Memoria de la máquina virtual"></a>
+<a href="img/vm-red.png"><img src="img/vm-red.png" alt="Tipo de red"></a>
+<p>En el tipo de disco usé un disco virtual existente y seleccioné el <code>.vmdk</code> guardado en el USB.</p>
+<a href="img/vm-tipo-disco.png"><img src="img/vm-tipo-disco.png" alt="Uso de un disco virtual existente"></a>
+<a href="img/vm-seleccion-disco.png"><img src="img/vm-seleccion-disco.png" alt="Selección del archivo vmdk"></a>
+<a href="img/vm-disco-confirmar.png"><img src="img/vm-disco-confirmar.png" alt="Confirmación del disco"></a>
+<a href="img/vm-resumen.png"><img src="img/vm-resumen.png" alt="Resumen del hardware de la máquina"></a>
+
+<h2>6. Arranque de la réplica</h2>
+<p>Arranqué la máquina y el sistema inició con normalidad: la máquina virtual quedó replicada.</p>
+<a href="img/vm-arranque.png"><img src="img/vm-arranque.png" alt="Arranque de la máquina replicada"></a>
+<a href="img/vm-escritorio.png"><img src="img/vm-escritorio.png" alt="Escritorio de la máquina replicada"></a>
+
+<h2>Conclusión</h2>
+<p>Estos pasos sirven para adquirir máquinas virtuales (sistemas encendidos): se obtienen sus datos con una herramienta de adquisición cruda como <code>dd</code> y luego se replican con QEMU en un hipervisor para su análisis posterior, en este caso volviendo a levantarla en ejecución.</p>
+</article></main>
+<footer><p>© 2026 Joan Cuevas | Cybersecurity Portfolio</p></footer>
+</body>
+</html>
